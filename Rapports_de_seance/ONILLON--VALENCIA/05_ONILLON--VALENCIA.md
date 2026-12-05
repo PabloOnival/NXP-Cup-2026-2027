@@ -25,6 +25,8 @@ Fonctionnement du programme :
 - au démarrage, le servomoteur se place à 90°, position centrale de la direction ;
 - l'angle saisi est lu, vérifié (entre 0 et 180°), puis envoyé au servomoteur ; un message signale les valeurs hors limites.
 
+Dans une première version, le servomoteur revenait à 0° après chaque angle : le caractère de fin de ligne envoyé par le moniteur série était lu comme une seconde valeur, égale à 0. J'ai corrigé ce problème en lisant toute la ligne avec `Serial.readStringUntil('\n')`, puis en supprimant les caractères de fin de ligne avec `trim()`.
+
 Le programme complet est disponible dans [Codes/Phase1_Arduino/test_servo](../../Codes/Phase1_Arduino/test_servo/test_servo.ino).
 
 ### 2. Câblage et test du servomoteur
@@ -37,7 +39,7 @@ Le servomoteur est branché sur l'Arduino :
 | Rouge (+) | 5 V de l'Arduino |
 | Marron (masse) | GND |
 
-En effectuant le programme, le servomoteur se place correctement aux angles demandés, donc le programme semble correct.
+En exécutant le programme, le servomoteur se place correctement aux angles demandés, donc le programme semble correct.
 
 <p align="center">
   <img src="../../Images/seance05_servo_cablage.jpg" width="35%">
@@ -48,7 +50,7 @@ En effectuant le programme, le servomoteur se place correctement aux angles dema
 
 Lors des tests, j'ai envoyé rapidement des consignes très éloignées (0°, puis 180°, puis 0°…), sans laisser au servomoteur le temps d'atteindre chaque position. Juste après, tous les ports USB de mon ordinateur ont cessé de fonctionner.
 
-**Analyse de la cause** : le servomoteur était alimenté par la broche 5 V de l'Arduino, elle-même alimentée par le port USB de l'ordinateur. Après recherche, un port USB 2.0 fournit normalement 500 mA, alors qu'un MG996R peut demander 1 à 2,5 A lorsqu'il démarre ou force. Les changements de consigne rapides l'ont fait démarrer et forcer en continu, donc je suppose que ces pics de courant ont très probablement déclenché la protection contre les surintensités des ports USB, ont les ont grillé.
+**Analyse de la cause** : le servomoteur était alimenté par la broche 5 V de l'Arduino, elle-même alimentée par le port USB de l'ordinateur. Après recherche, un port USB 2.0 fournit normalement 500 mA, alors qu'un MG996R peut demander 1 à 2,5 A lorsqu'il démarre ou force. Les changements de consigne rapides l'ont fait démarrer et forcer en continu, donc je suppose que ces pics de courant ont très probablement déclenché la protection contre les surintensités des ports USB, voire les ont endommagés.
 
 Par la suite, le servomoteur ne devra plus être alimenté par l'Arduino. Il me faudra une alimentation séparée de 5 à 6 V, dont la masse sera reliée à celle de l'Arduino.
 
