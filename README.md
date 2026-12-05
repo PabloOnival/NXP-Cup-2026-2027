@@ -27,7 +27,7 @@ Concevoir une voiture autonome capable de suivre un circuit **le plus rapidement
 
 ## 📅 Avancement
 - [x] Rapport bibliographique
-- [ ] Impression 3D du châssis
+- [x] Impression 3D du châssis
 - [ ] Phase 1 : la voiture roule et tourne (Arduino)
 - [ ] Phase 2 : passage sur DEBIX Model A + Pixy 2
 - [ ] Suivi de circuit autonome
