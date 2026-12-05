@@ -44,7 +44,7 @@ La tige métallique doit tourner librement dans les pièces imprimées, sans jeu
 
 ### 3. Impression du faux moteur
 
-J'ai lancé l'impression des pièces du faux moteur. L'impression ne s'est pas terminée pendant la séance : les pièces seront récupérées et montées lors de la prochaine séance si je n'aurais pas reçu mon deuxième moteur.
+J'ai lancé l'impression des pièces du faux moteur. L'impression ne s'est pas terminée pendant la séance : les pièces seront récupérées et montées lors de la prochaine séance si je n'ai pas reçu mon deuxième moteur.
 
 ## ⚠️ Problèmes rencontrés et solutions
 
