@@ -68,8 +68,8 @@ Cette fois, le moteur est alimenté par une alimentation externe (chargeur 5 V �
 | IN3, IN4, OUT3, OUT4, ULT | Non utilisées (un seul moteur pour ce test) |
 
 <p align="center">
-  <img src="../../Images/seance07_cablage_module.jpg" width="25%">
-  <img src="../../Images/seance07_cablage_ensemble.jpg" width="25%">
+  <img src="../../Images/seance07_cablage_module.jpeg" width="25%">
+  <img src="../../Images/seance07_cablage_ensemble.jpeg" width="25%">
 </p>
 <p align="center"><i>Module DRV8833 câblé sur la plaque d'essai – Vue d'ensemble du montage</i></p>
 
